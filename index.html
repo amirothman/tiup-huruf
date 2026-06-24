@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050608" />
+  <title>tiup huruf — blow the letters</title>
+  <meta name="description" content="A wind-blown curtain woven from the ASCII art of your image. Swipe to blow." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13' font-family='monospace'%3E%23%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="stage" aria-label="ASCII curtain you can blow with touch"></canvas>
+
+  <!-- Wind HUD: an arrow + strength bar that reacts to the gust -->
+  <div id="hud" aria-hidden="true">
+    <div id="wind-arrow">→</div>
+    <div id="wind-bar"><span id="wind-bar-fill"></span></div>
+  </div>
+
+  <!-- First-run hint -->
+  <div id="hint">swipe / drag to blow the curtain</div>
+
+  <!-- Controls: a collapsible terminal-style panel, mobile-first as a bottom sheet -->
+  <button id="panel-toggle" aria-expanded="false" aria-controls="panel" title="Settings">
+    <span class="bracket">[</span><span id="panel-toggle-label">tiup</span><span class="bracket">]</span>
+  </button>
+
+  <aside id="panel" aria-label="Controls" data-open="false">
+    <header class="panel-head">
+      <span class="prompt">~/tiup-huruf</span>
+      <button id="panel-close" aria-label="Close settings">×</button>
+    </header>
+
+    <div class="row">
+      <label for="file">image</label>
+      <div class="field">
+        <button id="upload-btn" class="ghost">choose / drop a file…</button>
+        <input id="file" type="file" accept="image/*" hidden />
+      </div>
+    </div>
+
+    <div class="row">
+      <label for="font">font size <em id="font-val">16</em>px</label>
+      <input id="font" type="range" min="7" max="42" step="1" value="16" />
+    </div>
+
+    <div class="row">
+      <label for="sens">wind force <em id="sens-val">1.0</em>×</label>
+      <input id="sens" type="range" min="0.2" max="3" step="0.1" value="1" />
+    </div>
+
+    <div class="row">
+      <label for="gravity">gravity <em id="gravity-val">1.0</em>×</label>
+      <input id="gravity" type="range" min="0" max="2.5" step="0.1" value="1" />
+    </div>
+
+    <div class="row">
+      <label>palette</label>
+      <div class="seg" id="palette" role="radiogroup" aria-label="palette">
+        <button data-pal="color" class="on" role="radio" aria-checked="true">color</button>
+        <button data-pal="green" role="radio" aria-checked="false">phosphor</button>
+        <button data-pal="amber" role="radio" aria-checked="false">amber</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <label>density</label>
+      <div class="seg" id="ramp" role="radiogroup" aria-label="ascii density">
+        <button data-ramp="blocky" class="on" role="radio" aria-checked="true">blocky</button>
+        <button data-ramp="fine" role="radio" aria-checked="false">fine</button>
+      </div>
+    </div>
+
+    <div class="row actions">
+      <button id="settle" class="ghost">settle</button>
+      <button id="gust" class="ghost">gust!</button>
+    </div>
+
+    <footer class="panel-foot">
+      <span id="stat-grid">—</span>
+      <span id="stat-fps">—</span>
+    </footer>
+  </aside>
+
+  <noscript>
+    <p style="color:#9fe; font-family:monospace; padding:2rem">
+      tiup huruf needs JavaScript and a WebGL2-capable browser.
+    </p>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
